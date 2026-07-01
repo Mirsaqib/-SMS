@@ -1,0 +1,244 @@
+<div class="dashboard">
+
+  <!-- Welcome Banner -->
+
+  <div class="welcome-card">
+
+
+<div>
+
+  <h1>Welcome Back, {{ role }} 👋</h1>
+
+  <p>
+
+    Logged in as <strong>{{ email }}</strong>
+
+    <br>
+
+    Manage students, teachers, courses and attendance from one dashboard.
+
+  </p>
+
+</div>
+
+<div class="welcome-icon">
+  <i class="bi bi-mortarboard-fill"></i>
+</div>
+
+
+  </div>
+
+  <!-- Statistics -->
+
+  <div class="stats-grid">
+
+
+<!-- Students -->
+
+<div class="stat-card">
+
+  <div class="icon blue">
+    <i class="bi bi-people-fill"></i>
+  </div>
+
+  <div>
+
+    <h2>{{ studentCount }}</h2>
+
+    <span>Total Students</span>
+
+  </div>
+
+</div>
+
+<!-- Teachers -->
+
+<div class="stat-card">
+
+  <div class="icon green">
+    <i class="bi bi-person-workspace"></i>
+  </div>
+
+  <div>
+
+    <h2>0</h2>
+
+    <span>Teachers</span>
+
+  </div>
+
+</div>
+
+<!-- Courses -->
+
+<div class="stat-card">
+
+  <div class="icon orange">
+    <i class="bi bi-book-fill"></i>
+  </div>
+
+  <div>
+
+    <h2>0</h2>
+
+    <span>Courses</span>
+
+  </div>
+
+</div>
+
+<!-- Attendance -->
+
+<div class="stat-card">
+
+  <div class="icon red">
+    <i class="bi bi-calendar-check-fill"></i>
+  </div>
+
+  <div>
+
+    <h2>0%</h2>
+
+    <span>Attendance</span>
+
+  </div>
+
+</div>
+
+
+  </div>
+
+  <!-- Bottom Section -->
+
+  <div class="dashboard-row">
+
+
+<!-- Quick Actions -->
+
+<div class="panel">
+
+  <h3>
+
+    <i class="bi bi-lightning-charge-fill"></i>
+
+    Quick Actions
+
+  </h3>
+
+  <button>
+
+    <i class="bi bi-person-plus-fill"></i>
+
+    Add Student
+
+  </button>
+
+  <button>
+
+    <i class="bi bi-person-workspace"></i>
+
+    Add Teacher
+
+  </button>
+
+  <button>
+
+    <i class="bi bi-book-fill"></i>
+
+    Add Course
+
+  </button>
+
+  <button>
+
+    <i class="bi bi-bar-chart-fill"></i>
+
+    View Reports
+
+  </button>
+
+</div>
+
+<!-- Recent Students -->
+
+<div class="panel">
+
+  <h3>
+
+    <i class="bi bi-clock-history"></i>
+
+    Recent Students
+
+  </h3>
+
+  <div class="activity">
+
+    @for(student of students.slice(0,5); track student.id){
+
+      <div class="activity-item">
+
+        <div class="activity-icon">
+
+          <i class="bi bi-person-fill"></i>
+
+        </div>
+
+        <div style="flex:1;">
+
+          <strong>
+
+            {{ student.firstName }} {{ student.lastName }}
+
+          </strong>
+
+          <p>{{ student.email }}</p>
+
+        </div>
+
+        <span
+          style="
+            background:#dcfce7;
+            color:#166534;
+            padding:6px 12px;
+            border-radius:20px;
+            font-size:12px;
+            font-weight:600;
+          ">
+
+          {{ student.isActive ? 'Active' : 'Inactive' }}
+
+        </span>
+
+      </div>
+
+    }
+
+    @empty {
+
+      <div class="activity-item">
+
+        <div class="activity-icon">
+
+          <i class="bi bi-info-circle-fill"></i>
+
+        </div>
+
+        <div>
+
+          <strong>No Students Found</strong>
+
+          <p>Add your first student to get started.</p>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>
+
+  </div>
+
+</div>

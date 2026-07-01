@@ -1,0 +1,219 @@
+
+<form [formGroup]="studentForm" class="student-form">
+
+  <h2>{{ editMode ? 'Edit Student' : 'Add Student' }}</h2>
+
+  <div class="form-grid">
+
+    <!-- Admission Number -->
+
+    <div class="form-group">
+
+      <label>Admission Number</label>
+
+      <input
+        type="text"
+        formControlName="admissionNumber"
+        placeholder="Admission Number">
+
+      @if(studentForm.get('admissionNumber')?.invalid &&
+          studentForm.get('admissionNumber')?.touched){
+
+        <small>Admission Number is required</small>
+
+      }
+
+    </div>
+
+    <!-- Roll Number -->
+
+    <div class="form-group">
+
+      <label>Roll Number</label>
+
+      <input
+        type="text"
+        formControlName="rollNumber"
+        placeholder="Roll Number">
+
+      @if(studentForm.get('rollNumber')?.invalid &&
+          studentForm.get('rollNumber')?.touched){
+
+        <small>Roll Number is required</small>
+
+      }
+
+    </div>
+
+    <!-- First Name -->
+
+    <div class="form-group">
+
+      <label>First Name</label>
+
+      <input
+        type="text"
+        formControlName="firstName"
+        placeholder="First Name">
+
+      @if(studentForm.get('firstName')?.invalid &&
+          studentForm.get('firstName')?.touched){
+
+        <small>First Name is required</small>
+
+      }
+
+    </div>
+
+    <!-- Last Name -->
+
+    <div class="form-group">
+
+      <label>Last Name</label>
+
+      <input
+        type="text"
+        formControlName="lastName"
+        placeholder="Last Name">
+
+      @if(studentForm.get('lastName')?.invalid &&
+          studentForm.get('lastName')?.touched){
+
+        <small>Last Name is required</small>
+
+      }
+
+    </div>
+
+    <!-- Gender -->
+
+    <div class="form-group">
+
+      <label>Gender</label>
+
+      <select formControlName="gender">
+
+        <option value="">Select Gender</option>
+
+        <option value="Male">Male</option>
+
+        <option value="Female">Female</option>
+
+      </select>
+
+    </div>
+
+    <!-- DOB -->
+
+    <div class="form-group">
+
+      <label>Date of Birth</label>
+
+      <input
+        type="date"
+        formControlName="dateOfBirth">
+
+    </div>
+
+    <!-- Email -->
+
+    <div class="form-group">
+
+      <label>Email</label>
+
+      <input
+        type="email"
+        formControlName="email"
+        placeholder="Email">
+
+      @if(studentForm.get('email')?.invalid &&
+          studentForm.get('email')?.touched){
+
+        <small>Enter a valid email</small>
+
+      }
+
+    </div>
+
+    <!-- Phone -->
+
+    <div class="form-group">
+
+      <label>Phone Number</label>
+
+      <input
+        type="text"
+        formControlName="phoneNumber"
+        placeholder="Phone Number">
+
+    </div>
+
+    <!-- Guardian -->
+
+    <div class="form-group">
+
+      <label>Guardian Name</label>
+
+      <input
+        type="text"
+        formControlName="guardianName"
+        placeholder="Guardian Name">
+
+    </div>
+
+    <!-- Guardian Phone -->
+
+    <div class="form-group">
+
+      <label>Guardian Phone</label>
+
+      <input
+        type="text"
+        formControlName="guardianPhone"
+        placeholder="Guardian Phone">
+
+    </div>
+
+  </div>
+
+  <!-- Address -->
+
+  <div class="form-group full-width">
+
+    <label>Address</label>
+
+    <textarea
+      rows="4"
+      formControlName="address"
+      placeholder="Enter Address">
+    </textarea>
+
+  </div>
+
+  <!-- Buttons -->
+
+  <div class="button-group">
+
+    <button
+      type="button"
+      class="cancel-btn"
+      (click)="cancel()">
+
+      Cancel
+
+    </button>
+
+    <button
+      type="button"
+      class="save-btn"
+      [disabled]="studentForm.invalid"
+      (click)="submit()">
+
+      {{ editMode ? 'Update Student' : 'Save Student' }}
+
+    </button>
+
+  </div>
+
+</form>
+

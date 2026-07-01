@@ -1,0 +1,35 @@
+<div class="container vh-100 d-flex justify-content-center align-items-center">
+
+  <div class="card shadow p-4" style="width:400px">
+
+    <h2 class="text-center mb-4">
+      Register
+    </h2>
+
+    <input
+      class="form-control mb-3"
+      placeholder="Username"
+      [(ngModel)]="username">
+
+    <input
+      class="form-control mb-3"
+      placeholder="Email"
+      [(ngModel)]="email">
+
+    <input
+      type="password"
+      class="form-control mb-3"
+      placeholder="Password"
+      [(ngModel)]="password">
+
+    <button
+      class="btn btn-success w-100"
+      (click)="register()">
+
+      Register
+
+    </button>
+
+  </div>
+
+</div><p>register works!</p>

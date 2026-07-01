@@ -1,0 +1,87 @@
+<div class="details-page">
+
+@if(student){
+
+<div class="profile-card">
+
+    <div class="profile-header">
+
+        <div class="avatar">
+
+            <i class="bi bi-person-circle"></i>
+
+        </div>
+
+        <div>
+
+            <h1>{{student.firstName}} {{student.lastName}}</h1>
+
+            <p>{{student.email}}</p>
+
+        </div>
+
+    </div>
+
+    <div class="info-grid">
+
+        <div class="info">
+            <label>Admission No</label>
+            <span>{{student.admissionNumber}}</span>
+        </div>
+
+        <div class="info">
+            <label>Roll Number</label>
+            <span>{{student.rollNumber}}</span>
+        </div>
+
+        <div class="info">
+            <label>Gender</label>
+            <span>{{student.gender}}</span>
+        </div>
+
+        <div class="info">
+            <label>Date Of Birth</label>
+            <span>{{student.dateOfBirth}}</span>
+        </div>
+
+        <div class="info">
+            <label>Phone</label>
+            <span>{{student.phoneNumber}}</span>
+        </div>
+
+        <div class="info">
+            <label>Guardian</label>
+            <span>{{student.guardianName}}</span>
+        </div>
+
+        <div class="info">
+            <label>Guardian Phone</label>
+            <span>{{student.guardianPhone}}</span>
+        </div>
+
+        <div class="info full">
+
+            <label>Address</label>
+
+            <span>{{student.address}}</span>
+
+        </div>
+
+    </div>
+
+    <div class="buttons">
+
+        <button class="back-btn" (click)="goBack()">
+
+            <i class="bi bi-arrow-left"></i>
+
+            Back
+
+        </button>
+
+    </div>
+
+</div>
+
+}
+</div>

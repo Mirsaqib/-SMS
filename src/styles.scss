@@ -1,0 +1,20 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: #f4f6f9;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* GLOBAL RESET */
+* {
+  box-sizing: border-box;
+}
+
+/* APP ROOT FIX */
+app-root {
+  display: block;
+  height: 100%;
+}

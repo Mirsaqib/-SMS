@@ -1,0 +1,177 @@
+
+<div class="student-page">
+
+  <!-- Header -->
+
+  <div class="page-header">
+
+    <div>
+
+      <h1>Students</h1>
+
+      <p>Manage all registered students</p>
+
+    </div>
+
+    <button class="add-btn" (click)="addStudent()">
+      <i class="bi bi-person-plus-fill"></i>
+      Add Student
+    </button>
+
+  </div>
+
+  <!-- Search -->
+
+  <div class="search-box">
+
+    <i class="bi bi-search"></i>
+
+    <input
+      type="text"
+      placeholder="Search by name, email, admission number..."
+      [(ngModel)]="searchText"
+      (input)="searchStudents()">
+
+  </div>
+
+  <!-- Table -->
+
+  <div class="table-card">
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>Admission</th>
+
+          <th>Roll</th>
+
+          <th>Name</th>
+
+          <th>Email</th>
+
+          <th>Phone</th>
+
+          <th>Status</th>
+
+          <th>Actions</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        @for(student of filteredStudents; track student.id){
+
+        <tr>
+
+          <td>{{ student.admissionNumber }}</td>
+
+          <td>{{ student.rollNumber }}</td>
+
+          <td>
+
+            <strong>
+
+              {{ student.firstName }}
+              {{ student.lastName }}
+
+            </strong>
+
+          </td>
+
+          <td>{{ student.email }}</td>
+
+          <td>{{ student.phoneNumber }}</td>
+
+          <td>
+
+            @if(student.isActive){
+
+              <span class="badge active">
+                Active
+              </span>
+
+            } @else {
+
+              <span class="badge inactive">
+                Inactive
+              </span>
+
+            }
+
+          </td>
+
+          <td class="actions">
+
+            <button
+              class="view-btn"
+              (click)="viewStudent(student.id)">
+
+              <i class="bi bi-eye-fill"></i>
+
+            </button>
+
+            <button
+              class="edit-btn"
+              (click)="editStudent(student)">
+
+              <i class="bi bi-pencil-fill"></i>
+
+            </button>
+
+            <button
+              class="delete-btn"
+              (click)="deleteStudent(student.id)">
+
+              <i class="bi bi-trash-fill"></i>
+
+            </button>
+
+          </td>
+
+        </tr>
+
+        } @empty {
+
+        <tr>
+
+          <td colspan="7" class="empty">
+
+            No students found.
+
+          </td>
+
+        </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
+@if(showForm){
+
+<div class="modal-overlay">
+
+    <div class="modal-container">
+
+        <app-student-form
+            [student]="selectedStudent"
+            [editMode]="selectedStudent !== null"
+            (close)="closeForm()"
+            (saved)="onStudentSaved()">
+        </app-student-form>
+
+    </div>
+
+</div>
+
+}
+
